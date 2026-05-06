@@ -8,7 +8,7 @@ def download_binaries():
     try:
         # Import the downloader from the current directory
         sys.path.insert(0, os.path.join(os.path.dirname(__file__)))
-        from ffmpeg_bin.downloader import download_binaries as dl
+        from ffmpeg_local.downloader import download_binaries as dl
         dl()
     except Exception as e:
         print(f"Warning: Could not download binaries during install: {e}")

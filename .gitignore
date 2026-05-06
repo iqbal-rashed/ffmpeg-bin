@@ -31,4 +31,4 @@ env/
 ENV/
 
 # Project specific
-ffmpeg_bin/bin/
+ffmpeg_local/bin/

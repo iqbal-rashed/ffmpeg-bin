@@ -1,6 +1,6 @@
 import os
 import sys
-from ffmpeg_bin import get_ffmpeg_path, get_ffprobe_path
+from ffmpeg_local import get_ffmpeg_path, get_ffprobe_path
 import subprocess
 
 def test_binaries():

@@ -1,11 +1,11 @@
-# ffmpeg-bin
+# ffmpeg-local
 
 A Python package that provides a simple way to get `ffmpeg` and `ffprobe` binaries for your platform. It automatically downloads the binaries from the official [nodejs-ffmpeg](https://github.com/iqbal-rashed/nodejs-ffmpeg) release source.
 
 ## Installation
 
 ```bash
-pip install ffmpeg-bin
+pip install ffmpeg-local
 ```
 
 During installation, the package will attempt to download the appropriate binaries for your platform. If this fails (e.g., no internet access during install), they will be downloaded automatically on the first time you call `get_ffmpeg_path()` or `get_ffprobe_path()`.
@@ -13,7 +13,7 @@ During installation, the package will attempt to download the appropriate binari
 ## Usage
 
 ```python
-from ffmpeg_bin import get_ffmpeg_path, get_ffprobe_path
+from ffmpeg_local import get_ffmpeg_path, get_ffprobe_path
 import subprocess
 
 # Get the path to the ffmpeg binary
@@ -40,7 +40,7 @@ print(f"FFprobe is at: {ffprobe_path}")
 You can manually trigger the download using the CLI:
 
 ```bash
-ffmpeg-bin-download
+ffmpeg-local-download
 ```
 
 ## Credits
