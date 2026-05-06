@@ -1,0 +1,4 @@
+include LICENSE
+include README.md
+recursive-exclude ffmpeg_bin/bin *
+global-exclude *.py[cod] __pycache__ *.so
