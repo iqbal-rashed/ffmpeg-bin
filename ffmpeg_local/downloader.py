@@ -15,6 +15,24 @@ def get_bin_dir():
     bin_dir.mkdir(exist_ok=True)
     return bin_dir
 
+import sys
+
+def progress_bar(count, block_size, total_size):
+    if total_size <= 0:
+        return
+    progress = count * block_size
+    percent = min(100, int(progress * 100 / total_size))
+    bar_length = 40
+    filled_length = int(bar_length * percent / 100)
+    bar = "█" * filled_length + "-" * (bar_length - filled_length)
+    
+    # Format size in MB
+    progress_mb = progress / (1024 * 1024)
+    total_mb = total_size / (1024 * 1024)
+    
+    sys.stdout.write(f"\r|{bar}| {percent}% ({progress_mb:.1f}/{total_mb:.1f} MB)")
+    sys.stdout.flush()
+
 def download_binaries(force=False):
     """
     Downloads ffmpeg and ffprobe binaries if they don't exist.
@@ -30,18 +48,21 @@ def download_binaries(force=False):
     for key, path in binaries.items():
         if not path.exists() or force:
             url = f"{DOWNLOAD_BASE_URL}/{names[key]}"
-            print(f"Downloading {key} from {url}...")
+            print(f"\nDownloading {key}...")
             
-            # Simple download using urllib
-            with urllib.request.urlopen(url) as response, open(path, 'wb') as out_file:
-                out_file.write(response.read())
-            
-            # Set executable permissions
-            if os.name != 'nt':
-                st = os.stat(path)
-                os.chmod(path, st.st_mode | stat.S_IEXEC)
-            
-            print(f"Downloaded {key} to {path}")
+            try:
+                urllib.request.urlretrieve(url, path, reporthook=progress_bar)
+                print(f"\nDownloaded {key} to {path}")
+                
+                # Set executable permissions
+                if os.name != 'nt':
+                    st = os.stat(path)
+                    os.chmod(path, st.st_mode | stat.S_IEXEC)
+            except Exception as e:
+                if path.exists():
+                    os.remove(path)
+                print(f"\nError downloading {key}: {e}")
+                raise
 
     return binaries
 

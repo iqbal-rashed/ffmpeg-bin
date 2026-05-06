@@ -8,7 +8,7 @@ A Python package that provides a simple way to get `ffmpeg` and `ffprobe` binari
 pip install ffmpeg-local
 ```
 
-During installation, the package will attempt to download the appropriate binaries for your platform. If this fails (e.g., no internet access during install), they will be downloaded automatically on the first time you call `get_ffmpeg_path()` or `get_ffprobe_path()`.
+The package is lightweight and does not include the large binaries in the initial download. Instead, the appropriate `ffmpeg` and `ffprobe` binaries will be **automatically downloaded with a progress bar** the first time you call `get_ffmpeg_path()` or `get_ffprobe_path()`.
 
 ## Usage
 

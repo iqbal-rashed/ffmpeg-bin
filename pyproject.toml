@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "ffmpeg-local"
-version = "0.1.0"
+version = "0.1.1"
 description = "Automatically downloads and provides paths to ffmpeg and ffprobe binaries."
 readme = "README.md"
 authors = [
@@ -30,7 +30,7 @@ classifiers = [
 ]
 
 [project.urls]
-"Homepage" = "https://github.com/iqbal-rashed/nodejs-ffmpeg"
+"Homepage" = "https://pypi.org/project/ffmpeg-local/"
 
 [project.scripts]
 ffmpeg-local-download = "ffmpeg_local.downloader:download_binaries"
